@@ -12,6 +12,7 @@ Mouse-driven scenarios: from WSL run `test/deploy.sh` (copies the repo to `D:\ov
 
 ## Install notes
 
+- Needs Node 22.12+ and Git. Node 18 and 20 fail in `npm.cmd install`/`start`: Electron 44's installer `require()`s an ES module, and Vite 8 needs 20.19+. Checked on 2026-10-11 with portable Node 18.20.8 (fails) and 22.12.0 (works) and nothing else on PATH but Git.
 - Use `npm.cmd`, not `npm`. PowerShell's default execution policy blocks `npm.ps1`. Do not change the policy; `npm.cmd` avoids it.
 - `npm start` builds the UI and opens the app. First run downloads Electron and a static ffmpeg build (about 250 MB inside `node_modules`). `scripts/start.js` runs their install scripts if npm skipped them.
 - The app is a native Windows window (not WSLg). Do not launch it from WSL.
