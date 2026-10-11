@@ -9,7 +9,9 @@ How the app's editing screen works. Code: `src/App.tsx`, `src/Timeline.tsx`, `sr
 - Shortcuts: `V` select, `C` razor, `Ctrl+K` cut at playhead, `Space` play/pause, `J`/`K`/`L` reverse/stop/forward, `Delete` delete (leaves a gap), `Shift+Delete` ripple delete, `Ctrl+Z` undo, `Ctrl+Shift+Z` redo, `Ctrl+D` add 1 s dissolve, `Ctrl+S` save, `Ctrl+O` open, `Ctrl+M` export.
 - Trim tools: `B` ripple, `N` roll, `Y` slip, `U` slide.
 - Inspector: volume, fades, volume keyframes, brightness/contrast/saturation, crop/scale/position, speed, transitions; titles have text, font, size, colour, position and duration.
-- Export MP4 (H.264 + AAC) to a path you choose, with a progress bar. Projects save as `.ovep`.
+- Export MP4 (H.264 + AAC) to a path you choose, with a progress bar. Projects save as `.ovep`; run `register-ovep.cmd` from the zip to open them by double-click.
+
+<img alt="Adding a title, crop, scale and speed in the inspector, then scrubbing" src="https://raw.githubusercontent.com/Gidntsquia/open-video-editor/main/docs/inspector.gif">
 
 ## Media bin and editing notes
 
@@ -23,3 +25,5 @@ Video: Cross Dissolve, Dip to Black, Dip to White, Film Dissolve, Wipe Left/Righ
 ## Export
 
 The Export dialog has a Budget (`fast`, `balanced`, `background`) that sets ffmpeg's thread count and process priority, and an Encoder (`auto`, `gpu`, `cpu`). `auto` uses NVENC if the GPU has it, otherwise x264. The default folder is `D:\Open Video Editor Videos` (`OVE_EXPORT_DIR` overrides). Code: `electron/exportrun.js`, `electron/exporter.js`.
+
+<img alt="The Export dialog, the progress bar and the exported MP4 playing" src="https://raw.githubusercontent.com/Gidntsquia/open-video-editor/main/docs/export.gif">

@@ -2,7 +2,7 @@
 
 ## Cache
 
-Thumbnails, waveforms, 960 px proxies (built automatically for HEVC, very large or high-bitrate footage) and export temp files live in `cache/` inside the app folder (override with `OVE_CACHE`). It is capped at 2 GB and the **Clear cache** button empties it. Nothing is written elsewhere except your chosen export/project paths. Source media is never modified.
+Thumbnails, waveforms, 960 px proxies (built automatically for HEVC, very large or high-bitrate footage) and export temp files live in `cache/` inside the app folder: the repo from source, the folder holding `Open Video Editor.exe` in the release zip. If that folder isn't writable (e.g. under Program Files) they go to `%LOCALAPPDATA%\Open Video Editor\cache`. `OVE_CACHE` overrides both. Code: `shared/paths.js`. It is capped at 2 GB and the **Clear cache** button empties it. Nothing is written elsewhere except your chosen export/project paths. Source media is never modified.
 
 ## Tests
 
@@ -15,6 +15,15 @@ Mouse-driven scenarios: from WSL run `test/deploy.sh` (copies the repo to `D:\ov
 - Use `npm.cmd`, not `npm`. PowerShell's default execution policy blocks `npm.ps1`. Do not change the policy; `npm.cmd` avoids it.
 - `npm start` builds the UI and opens the app. First run downloads Electron and a static ffmpeg build (about 250 MB inside `node_modules`). `scripts/start.js` runs their install scripts if npm skipped them.
 - The app is a native Windows window (not WSLg). Do not launch it from WSL.
+
+## Packaging and releases
+
+- `npm.cmd run dist` (on Windows, from a clean checkout) installs dependencies if needed, builds the UI and runs electron-builder: `release/Open-Video-Editor-<version>-win-x64.zip` (about 190 MB, x64 only, not code-signed). `release/` is gitignored. Code: `scripts/dist.js`, the `build` field in `package.json`, `packaging/win/`.
+- The zip holds `Open Video Editor.exe`, `ove.cmd`, `ove-mcp.cmd`, `register-ovep.cmd` / `unregister-ovep.cmd` (HKCU, no admin) and a `README.txt`. ffmpeg and ffprobe are unpacked next to `app.asar` so they can run.
+- The app takes a `.ovep` path as its first argument and is single-instance: opening a second project hands it to the running window.
+- Icons: `assets/icon.svg` (plus `icon-small.svg` / `icon-16.svg` for 16-32 px) are rendered to `icon.ico`, `icon.png` (512), `icon-1024.png` and `social-preview.png` by `npm.cmd run icons`.
+- Release: build the zip, check it on a clean Windows user (`test/fresh.mjs` drives import, cut, export and Clear cache on the unzipped app), then `gh release create v<version> --draft` with the zip and publish from GitHub.
+- README gifs are recorded from the real app over CDP with `test/gif/` (`rec.mjs` records screencast frames with a drawn cursor and captions; `encode*.sh` make the gif).
 
 ## Credits
 

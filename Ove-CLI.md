@@ -11,6 +11,8 @@ ove.cmd frame -p edit.ovep --at 2,12           # check: composed frames, `previe
 
 Then open `edit.ovep` in the app (Ctrl+O), check it, and export there.
 
+In the release zip, `ove.cmd` runs `cli/ove.js` with the bundled `Open Video Editor.exe` in Node mode (`ELECTRON_RUN_AS_NODE=1`) and the bundled ffmpeg, so it works without Node or ffmpeg installed. Its cache is the zip's `cache\ove` folder.
+
 ## Speed
 
 `scan <m>` gives facts, scene candidates, loudness bins and silences in one pass (~5 s for 8 min). Probes take `--from/--to` (no range: whole file if <=120 s, else the first 60 s plus `more`), `--budget s` (partial result + `retry`), `--bg` (job; poll with `job j1`, `jobs`). Results, a 16 kHz WAV and a 320p all-intra proxy are cached in `cache/ove/` (cleared by the app's Clear cache).
